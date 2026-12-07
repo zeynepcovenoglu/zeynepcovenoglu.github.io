@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dn-version" content="5.5">
+  <meta name="theme-color" content="#3A6A6B">
+  <meta name="description" content="Denizin Nefesi — deniz çayırlarının görünmeyen dünyasına bir yolculuk. Bitirme projesi prototipi.">
+  <title>Denizin Nefesi — Bir dalış deneyimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=53">
+  <script type="importmap">{"imports":{
+    "three":"https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/build/three.webgpu.js",
+    "three/webgpu":"https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/build/three.webgpu.js",
+    "three/tsl":"https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/build/three.tsl.js",
+    "three/addons/":"https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/examples/jsm/"
+  }}</script>
+  <script src="hotspots.js?v=53" defer></script>
+  <script src="script.js?v=53" defer></script>
+  <script type="module" src="ocean-loader.js?v=53"></script>
+  <script>document.documentElement.classList.add('dn-opening');</script>
+  <style>
+    #dn-opening-screen[hidden],#dn-opening-actions[hidden]{display:none!important}
+    .dn-opening body{overflow:hidden}
+    .dn-opening body > :not(#dn-opening-screen){visibility:hidden!important}
+    #dn-opening-screen{position:fixed;inset:0;z-index:2147483647;isolation:isolate;display:grid;place-items:center;overflow:hidden;box-sizing:border-box;padding:24px;background:#183840;background:radial-gradient(ellipse at 50% -15%,#498496 0%,#3A6A6B 27%,transparent 65%),linear-gradient(160deg,#244a53 0%,#263c51 58%,#302d43 100%);color:#EFE6DB;font-family:Nunito,system-ui,sans-serif;text-align:center;opacity:1;transition:opacity .65s ease;}
+    #dn-opening-screen[data-state=leaving]{opacity:0;pointer-events:none}
+    .dn-light{position:absolute;z-index:-2;inset:-35% -20% 0;background:conic-gradient(from 135deg at 50% 2%,transparent 0deg,#EFE6DB12 12deg,transparent 22deg,#b9d4d222 32deg,transparent 46deg,#EFE6DB10 54deg,transparent 68deg);filter:blur(20px);transform-origin:50% 0;animation:dn-light 12s ease-in-out infinite alternate;pointer-events:none}
+    .dn-ripples{position:absolute;z-index:-1;top:46%;left:50%;width:min(92vw,780px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+    .dn-ripples i{position:absolute;inset:calc(var(--i)*9%);border:1px solid #EFE6DB19;border-radius:50%;animation:dn-breathe 5s ease-in-out infinite;animation-delay:calc(var(--i)*-.65s)}
+    .dn-opening-inner{position:relative;width:min(100%,680px);padding:0 8px;box-sizing:border-box}
+    .dn-opening-kicker{display:block;font-size:10px;font-weight:700;letter-spacing:.28em;line-height:1.7;margin:0 0 24px;color:#EFE6DBd9}
+    .dn-opening-inner h2{font:400 clamp(62px,9vw,122px)/.88 Lora,Georgia,serif;margin:0;color:#EFE6DB;letter-spacing:-.06em;text-shadow:0 8px 35px #102c3640}
+    .dn-opening-inner h2 em{font-weight:400}
+    .dn-opening-wave{display:block;width:100px;height:24px;margin:30px auto 16px;stroke:#EFE6DBb0;stroke-width:1.1;fill:none}
+    .dn-opening-inner .dn-opening-tagline{font:italic 400 clamp(15px,2.2vw,20px)/1.5 Lora,Georgia,serif;max-width:340px;margin:0 auto 40px;color:#EFE6DB}
+    .dn-opening-progress{width:132px;height:2px;margin:0 auto 15px;background:#EFE6DB30;overflow:hidden;position:relative;border-radius:2px}
+    .dn-opening-progress::after{content:'';position:absolute;inset:0 auto 0 0;width:45%;background:#EFE6DB;animation:dn-travel 1.9s ease-in-out infinite}
+    #dn-opening-message{font-size:11px;letter-spacing:.13em;line-height:1.7;margin:0 auto;max-width:400px;color:#EFE6DBce}
+    .dn-opening-bottom{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:16px;right:16px;font-size:9px;font-weight:700;letter-spacing:.24em;color:#EFE6DB91;text-transform:uppercase}
+    @keyframes dn-travel{0%{transform:translateX(-110%)}100%{transform:translateX(235%)}}
+    @keyframes dn-breathe{0%,100%{transform:scale(.95);opacity:.5}50%{transform:scale(1.055);opacity:1}}
+    @keyframes dn-light{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+    #dn-opening-screen[data-state=failed] .dn-opening-progress{display:none}
+    #dn-opening-screen[data-state=failed] #dn-opening-message{font-size:13px;letter-spacing:0}
+    #dn-opening-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
+    #dn-opening-actions button{border:1px solid #EFE6DB;background:#3A6A6B;color:#EFE6DB;padding:10px 18px;border-radius:999px;font:600 14px Nunito,system-ui,sans-serif;cursor:pointer}
+    #dn-opening-actions button:focus-visible{outline:2px solid #EFE6DB;outline-offset:4px}
+    html.live-ready #live-ocean{opacity:1!important;transition:none!important}
+    html.live-ready .ocean-media{visibility:hidden!important}
+    @media(max-height:500px){.dn-opening-inner h2{font-size:clamp(40px,10vh,76px)}.dn-opening-kicker{margin-bottom:12px}.dn-opening-wave{margin:12px auto 8px}.dn-opening-inner .dn-opening-tagline{margin-bottom:16px}.dn-opening-bottom{display:none}}
+    @media(prefers-reduced-motion:reduce){#dn-opening-screen{transition:none}.dn-ripples i,.dn-light,.dn-opening-progress::after{animation:none}.dn-opening-progress::after{width:100%;opacity:.55}}
+  </style>
+</head>
+<body>
+  <div id="dn-opening-screen" role="region" aria-label="Deniz deneyimi yükleniyor" hidden>
+    <div class="dn-light" aria-hidden="true"></div>
+    <div class="dn-ripples" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
+    <div class="dn-opening-inner">
+      <span class="dn-opening-kicker">BİR SU ALTI YOLCULUĞU</span>
+      <h2>Denizin<br><em>nefesi.</em></h2>
+      <svg class="dn-opening-wave" viewBox="0 0 100 24" aria-hidden="true"><path d="M1 14C26-4 49 29 99 5M17 21C39 10 56 24 83 14"/></svg>
+      <p class="dn-opening-tagline">Denizin görünmeyen ormanlarına<br>doğru bir yolculuk.</p>
+      <div class="dn-opening-progress" aria-hidden="true"></div>
+      <p id="dn-opening-message" role="status">Su altı dünyası hazırlanıyor…</p>
+      <div id="dn-opening-actions" hidden>
+        <button id="dn-opening-retry" type="button">Tekrar dene</button>
+        <button id="dn-opening-fallback" type="button">Hareketsiz görünümü aç</button>
+      </div>
+    </div>
+    <div class="dn-opening-bottom" aria-hidden="true">AKDENİZ · DENİZ ÇAYIRLARI</div>
+  </div>
+  <script>
+  (()=>{
+    const root=document.documentElement, screen=document.getElementById('dn-opening-screen'), message=document.getElementById('dn-opening-message'), actions=document.getElementById('dn-opening-actions');
+    let settled=false, timer;
+    screen.hidden=false;
+    function dismiss(){if(settled)return;settled=true;clearTimeout(timer);root.classList.remove('dn-opening');screen.dataset.state='leaving';screen.setAttribute('aria-hidden','true');screen.inert=true;setTimeout(()=>{screen.hidden=true;},matchMedia('(prefers-reduced-motion: reduce)').matches?0:700);}
+    function fail(text){if(settled)return;screen.dataset.state='failed';message.textContent=text;actions.hidden=false;}
+    function check(){if(window.DNScene?.ready && root.classList.contains('live-ready'))dismiss();}
+    new MutationObserver(check).observe(root,{attributes:true,attributeFilter:['class']});
+    window.addEventListener('dn:scene-frame',()=>{if(window.DNScene?.ready)check();else fail('Hareketli deniz ortamı açılamadı. Tarayıcının WebGPU desteğini kontrol edebilir veya tekrar deneyebilirsin.');});
+    document.getElementById('dn-opening-retry').addEventListener('click',()=>location.reload());
+    document.getElementById('dn-opening-fallback').addEventListener('click',dismiss);
+    timer=setTimeout(()=>fail('Deniz ortamının yüklenmesi beklenenden uzun sürüyor. Beklemeye devam edebilir, tekrar deneyebilir veya hareketsiz görünümü açabilirsin.'),45000);
+    if(!navigator.gpu)fail('Bu tarayıcı hareketli deniz ortamı için gereken WebGPU desteğini sunmuyor.');
+    else if(matchMedia('(prefers-reduced-motion: reduce)').matches)fail('Cihazında azaltılmış hareket tercihi açık. Hareketsiz görünümü kullanabilirsin.');
+    check();
+  })();
+  </script>
+
+  <a class="skip" href="#main">İçeriğe geç</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 8c3-4 7-4 10 0s7 4 10 0M2 15c3-4 7-4 10 0s7 4 10 0"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M12 21c0-7 1-12 7-19 4 10-1 16-7 19ZM12 21C11 12 8 7 3 4c-2 9 2 14 9 17ZM12 21V3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Zm0 0v15"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 4v16M16 4v16M2 9h6m-6 6h6m8-6h6m-6 6h6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-design" viewBox="0 0 24 24"><path d="M4 20 15 3l6 6L4 20Zm0 0 1-7 6 6-7 1ZM13 5l6 6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 3.5 12.5a5.5 5.5 0 0 1 8-7.5l.5.5.5-.5a5.5 5.5 0 0 1 8 7.5Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="i-resume" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></symbol>
+    <symbol id="i-fish" viewBox="0 0 24 24"><path d="M3 12c6-8 12-8 18 0-6 8-12 8-18 0Zm0 0L1 7m2 5-2 5M16 11h.01"/></symbol><symbol id="i-air" viewBox="0 0 24 24"><path d="M2 8h13a3 3 0 1 0-3-3M2 12h18a3 3 0 1 1-3 3M2 16h8a3 3 0 1 1-3 3"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </svg>
+  <div class="ocean-media" aria-hidden="true">
+    <div class="ocean-layer visible" data-scene="surface" style="--focus-y:34%">
+      <img src="images/surface.webp" alt="" decoding="async" fetchpriority="high">
+      <video muted loop playsinline preload="none" data-src="videos/surface.mp4" tabindex="-1" disablepictureinpicture></video>
+    </div>
+    <div class="ocean-layer" data-scene="entry" style="--focus-y:64%">
+      <img src="images/surface.webp" alt="" decoding="async">
+      <video muted loop playsinline preload="none" data-src="videos/entry.mp4" data-fallback="videos/midwater.mp4" tabindex="-1" disablepictureinpicture></video>
+    </div>
+    <div class="ocean-layer" data-scene="midwater" style="--focus-y:43%">
+      <img src="images/midwater.webp" alt="" decoding="async" >
+      <video muted loop playsinline preload="none" data-src="videos/midwater.mp4" tabindex="-1" disablepictureinpicture></video>
+    </div>
+    <div class="ocean-layer" data-scene="fish" style="--focus-y:39%">
+      <img src="images/fish.webp" alt="" decoding="async" >
+      <video muted loop playsinline preload="none" data-src="videos/fish.mp4" tabindex="-1" disablepictureinpicture></video>
+    </div>
+    <div class="ocean-layer" data-scene="seagrass" style="--focus-y:55%">
+      <img src="images/seagrass.webp" alt="" decoding="async" >
+      <video muted loop playsinline preload="none" data-src="videos/seagrass.mp4" tabindex="-1" disablepictureinpicture></video>
+    </div>
+    <div class="ocean-layer" data-scene="deepmeadow" style="--focus-y:70%">
+      <img src="images/seagrass.webp" alt="" decoding="async">
+      <video muted loop playsinline preload="none" data-src="videos/deepmeadow.mp4" data-fallback="videos/seagrass.mp4" tabindex="-1" disablepictureinpicture></video>
+    </div>
+  </div>
+  <canvas id="live-ocean" aria-hidden="true"></canvas>
+  <div class="water-grade" aria-hidden="true"></div>
+  <header class="header" id="header">
+    <a class="wordmark" href="#yuzey" aria-label="Denizin Nefesi, ana sayfa">DENİZİN <span>NEFESİ</span><small>Bir deniz çayırı projesi</small></a>
+    <button class="menu-toggle icon-button" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menüyü aç"><svg><use href="#i-menu"/></svg></button>
+    <nav id="nav" aria-label="Ana menü">
+      <a href="#yuzey" class="nav-link is-current">Yüzey</a>
+      <a href="#kesfet" class="nav-link">Keşfet</a>
+      <a href="#arastirma" class="nav-link">Araştırma</a>
+      <a href="#icerikler" class="nav-link">İçerikler</a>
+      <a href="#proje" class="nav-link">Proje</a>
+    </nav>
+    <div class="ocean-controls"><button id="sound-toggle" class="icon-button" type="button" disabled aria-label="Deniz sesini aç" aria-pressed="false" title="Deniz sesini aç"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="sound-waves" d="m16 9 5 6m0-6-5 6"/></svg></button>
+    <button class="motion-toggle icon-button" type="button" aria-pressed="false" aria-label="Hareketi durdur" title="Hareketi durdur"><svg><use href="#i-pause"/></svg></button></div>
+  </header>
+  <aside class="dive-meter" aria-label="Sanal dalış derinliği">
+    <span class="meter-label">DERİNLİK</span><div class="meter-readout"><span id="meter-value">0.0</span><span> m</span></div>
+    <div class="depth-scale" aria-hidden="true"><span class="depth-tick" style="--at:0.00000%">0 m</span><span class="depth-tick" style="--at:16.66667%">5 m</span><span class="depth-tick" style="--at:33.33333%">10 m</span><span class="depth-tick" style="--at:50.00000%">15 m</span><span class="depth-tick" style="--at:66.66667%">20 m</span><span class="depth-tick" style="--at:83.33333%">25 m</span><span class="depth-tick" style="--at:100.00000%">30 m</span><span id="meter-fill"></span><span id="meter-needle"></span></div>
+  </aside>
+  <main id="main">
+    <section id="yuzey" class="section hero dive-stage" data-stage="1" data-depth="0" data-media="surface">
+      <div class="shell hero-inner"><div class="hero-copy"><p class="eyebrow"><span></span> BİR SU ALTI YOLCULUĞU</p><h1>Denizin<br><em>nefesi.</em></h1><p class="hero-description">Denizin görünmeyen ormanlarına doğru bir yolculuk. Suyun altında saklı bir dünyayı keşfet.</p><div class="hero-actions"><a class="button primary" href="#suya-giris">Ormanı Keşfet <svg><use href="#i-arrow"/></svg></a><a class="button secondary" href="#proje">Proje Hakkında <svg><use href="#i-arrow"/></svg></a></div></div><a class="scroll-hint" href="#suya-giris"><span class="scroll-ring"><svg><use href="#i-down"/></svg></span><span>DERİNE İN</span></a><span class="hero-index">00 M / YÜZEY</span></div>
+    </section>
+    <section id="suya-giris" class="section dive-stage immersion entry-stage" data-stage="2" data-depth="2" data-media="entry">
+      <div class="shell stage-inner"><a class="scroll-hint" href="#ilk-dalis"><span class="scroll-ring"><svg><use href="#i-down"/></svg></span><span>SUYUN ALTINA</span></a></div>
+    </section>
+    <section id="ilk-dalis" class="section dive-stage immersion" data-stage="3" data-depth="5" data-media="midwater">
+      <div class="shell stage-inner"><div class="stage-copy"><p class="eyebrow"><span></span> 05 M / İLK DALIŞ</p><h2>Yüzeyin<br><em>ötesinde.</em></h2><p>Biraz daha derine…</p></div><a class="scroll-hint" href="#canlilar"><span class="scroll-ring"><svg><use href="#i-down"/></svg></span><span>YOLCULUĞA DEVAM ET</span></a></div>
+    </section>
+    <section id="canlilar" class="section dive-stage immersion" data-stage="4" data-depth="10" data-media="fish">
+      <div class="shell stage-inner"><div class="stage-copy"><p class="eyebrow"><span></span> 10 M / SU ALTI YAŞAMI</p><h2>Yaşamla<br><em>karşılaş.</em></h2><p>Canlıların bulunduğu noktaya dokun.</p></div><a class="scroll-hint" href="#kesfet"><span class="scroll-ring"><svg><use href="#i-down"/></svg></span><span>ORMANA DOĞRU</span></a></div>
+      <div class="scene-hotspots" data-for="fish"><button class="nature-point" type="button" data-info="fish" data-x=".64" data-y=".335" data-video-x=".65" data-video-y=".48" aria-expanded="false" aria-controls="nature-info" aria-label="Balık sürüsünü keşfet"><span class="point-dot"><svg><use href="#i-plus"/></svg></span><span class="point-name"><span>Balık sürüsü<small>Su altındaki yaşam</small></span></span></button></div>
+    </section>
+    <section id="kesfet" class="section dive-stage immersion" data-stage="5" data-depth="24" data-media="seagrass">
+      <div class="shell stage-inner"><div class="stage-copy"><p class="eyebrow"><span></span> 24 M / KEŞİF</p><h2><em>Görünmeyen<br>orman.</em></h2><svg class="title-wave" viewBox="0 0 150 25" aria-hidden="true"><path d="M1 20C35-8 80 33 149 4"/></svg><p>Akdeniz’in deniz çayırları,<br>gördüğümüz yaşamı besler.</p><div class="forest-actions"><button class="button primary" type="button" id="forest-discover">Ormanı Keşfet <svg><use href="#i-arrow"/></svg></button><a class="button glass-outline" href="#arastirma">Daha Fazlasını Öğren <svg><use href="#i-arrow"/></svg></a></div></div><a class="scroll-hint" href="#arastirma"><span class="scroll-ring"><svg><use href="#i-down"/></svg></span><span>DERİNLERDEKİ HİKÂYELER</span></a></div>
+      <div class="scene-hotspots" data-for="seagrass"><button class="nature-point" type="button" data-info="grass" data-x=".81" data-y=".57" data-video-x=".76" data-video-y=".63" aria-expanded="false" aria-controls="nature-info" aria-label="Deniz çayırını keşfet"><span class="point-dot"><svg><use href="#i-plus"/></svg></span><span class="point-name"><span>Deniz çayırı<small>Suyun altındaki orman</small></span></span></button><button class="nature-point" type="button" data-info="bed" data-x=".54" data-y=".65" data-video-x=".43" data-video-y=".80" aria-expanded="false" aria-controls="nature-info" aria-label="Deniz tabanını keşfet"><span class="point-dot"><svg><use href="#i-plus"/></svg></span><span class="point-name"><span>Deniz tabanı</span></span></button></div>
+    </section>
+    <section id="arastirma" class="section research" data-stage="6" data-depth="27" data-media="deepmeadow">
+      <div class="shell"><div class="section-intro split"><div><p class="eyebrow"><span></span> 03 / BİLGİ</p><h2>Derinlerdeki<br><em>hikâyeler.</em></h2></div><p>Bilimsel araştırmalar, uzman görüşleri ve saha çalışmalarımız için ayrılmış alan. Proje geliştikçe gerçek içerikler burada yer alacak.</p></div>
+        <div class="research-grid">
+          <article class="research-card"><div class="card-top"><svg><use href="#i-book"/></svg><span>01</span></div><h3>Araştırmalar</h3><div class="poster-copy"><p>Bilimsel kaynaklar ve deniz çayırları üzerine araştırmalar.</p><span class="coming"><span></span> Hazırlanıyor</span></div></article>
+          <article class="research-card"><div class="card-top"><svg><use href="#i-mic"/></svg><span>02</span></div><h3>Uzman görüşleri</h3><div class="poster-copy"><p>Akademisyenlerle gerçekleştirilecek görüşmeler ve anlatılar.</p><span class="coming"><span></span> Hazırlanıyor</span></div></article>
+          <article class="research-card"><div class="card-top"><svg><use href="#i-film"/></svg><span>03</span></div><h3>Belgesel süreci</h3><div class="poster-copy"><p>Su altı yaşamını anlatan kısa belgesel çalışmalarımız.</p><span class="coming"><span></span> Hazırlanıyor</span></div></article>
+        </div>
+        <p class="section-note">Bölüm başlıkları geçicidir; araştırma içerikleri henüz eklenmemiştir.</p>
+      </div>
+    </section>
+    <section id="icerikler" class="section media" data-stage="7" data-depth="29">
+      <div class="shell"><div class="section-intro split"><div><p class="eyebrow"><span></span> 04 / ANLATILAR</p><h2>Denizden<br><em>yükselen sesler.</em></h2></div><p>Denizin Nefesi'nin farklı mecralardaki üretimleri için bir buluşma noktası.</p></div>
+        <div class="media-grid">
+          <article class="media-card youtube"><div class="media-art"><svg><use href="#i-play"/></svg><span class="art-orbit"></span><span class="art-number">01 / VİDEO</span></div><div class="media-copy"><h3>YouTube</h3><p>Belgesel ve kısa video içerikleri.</p><span class="coming"><span></span> Yakında</span></div></article>
+          <article class="media-card instagram"><div class="media-art"><svg><use href="#i-instagram"/></svg><span class="art-orbit"></span><span class="art-number">02 / SOSYAL</span></div><div class="media-copy"><h3>Instagram</h3><p>Görsel anlatılar ve farkındalık paylaşımları.</p><span class="coming"><span></span> Yakında</span></div></article>
+          <article class="media-card design"><div class="media-art"><svg><use href="#i-design"/></svg><span class="art-orbit"></span><span class="art-number">03 / TASARIM</span></div><div class="media-copy"><h3>Görsel tasarımlar</h3><p>Projenin yaratıcı görsel üretimleri.</p><span class="coming"><span></span> Yakında</span></div></article>
+        </div>
+        <p class="section-note">Gerçek video, sosyal medya bağlantısı ve tasarımlar yayımlandıkça eklenecektir.</p>
+      </div>
+    </section>
+    <section id="proje" class="section closing" data-stage="8" data-depth="30">
+      <div class="shell closing-inner"><p class="eyebrow"><span></span> 05 / PROJE</p><div class="closing-icon"><svg><use href="#i-leaf"/></svg></div><h2>Denizin nefesi,<br><em>bizim hikâyemiz.</em></h2><p>Deniz çayırlarını görünür kılmak için yola çıkan bir bitirme projesi. Bu alan, projenin amacı ve ekip bilgileri hazır olduğunda güncellenecek.</p><a class="button outline" href="#yuzey">Yüzeye dön <svg><use href="#i-arrow"/></svg></a></div>
+    </section>
+  </main>
+  <aside id="nature-info" class="nature-info" hidden aria-labelledby="nature-title"><button class="nature-close icon-button" type="button" aria-label="Bilgiyi kapat"><svg><use href="#i-close"/></svg></button><span class="nature-kicker">KEŞİF / İÇERİK TASLAĞI</span><h3 id="nature-title"></h3><p id="nature-body"></p></aside>
+  <footer class="footer"><div class="shell footer-inner"><a class="wordmark" href="#yuzey">DENİZİN <span>NEFESİ</span></a><p>Bitirme projesi · Derinlik sanal rotaya aittir. · <a href="https://github.com/mrdoob/codevember-2026/tree/main/17" target="_blank" rel="noopener">Su altı motoru: mrdoob / Kelp</a> · <a href="ocean-engine/LICENSE.txt">MIT lisansı</a></p><a class="quiet-link" href="#yuzey">Yukarı dön <svg><use href="#i-arrow"/></svg></a></div></footer>
+</body>
+</html>

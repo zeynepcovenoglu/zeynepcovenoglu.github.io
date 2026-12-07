@@ -54,6 +54,8 @@ function update(){
  let depth=30;
  for(let i=0;i<a.length-1;i++)if(y<a[i+1]){const t=clamp((y-a[i])/(a[i+1]-a[i]||1));depth=Number(stages[i].dataset.depth)+(Number(stages[i+1].dataset.depth)-Number(stages[i].dataset.depth))*t;break;}
  if(y>=max-2)depth=30;
+ window.DN_DIVE_DEPTH=depth;
+ if(window.DNScene?.ready && Number.isFinite(window.DNScene.depth)) depth=window.DNScene.depth;
  $('#meter-value').textContent=depth.toFixed(1);
  $('#meter-fill').style.height=`${depth/30*100}%`;$('#meter-needle').style.top=`${depth/30*100}%`;
  $('.water-grade').style.setProperty('--depth-shade',String(.22*depth/30));
@@ -68,21 +70,21 @@ function update(){
  }
  layers.forEach((l,i)=>{
    // Prepare the next shot before the transition begins.
-   if(!paused && !document.hidden && i===base+1 && y>=a[i]-h*1.4 && !l.failed)loadVideo(l);
+   if(!window.DNScene?.ready && !paused && !document.hidden && i===base+1 && y>=a[i]-h*1.4 && !l.failed)loadVideo(l);
    l.weight=i===base?1-mix:i===next?mix:0;
    l.el.style.opacity=i===base?'1':i===next?String(mix):'0';
    l.el.style.zIndex=i===base?'1':i===next?'2':'0';
-   syncVideo(l,!paused&&!document.hidden&&l.weight>.025);
+   syncVideo(l,!window.DNScene?.ready&&!paused&&!document.hidden&&l.weight>.025);
  });
  const sceneIndex=next>=0&&mix>.5?next:base;
  const activeLayer=layers[sceneIndex];
  for(const group of $$('.scene-hotspots')){
    const section=group.closest('section'),r=section.getBoundingClientRect();
-   const active=group.dataset.for===activeLayer.name&&activeLayer.weight>.90&&r.top<=h*.34&&r.bottom>=h*.66;
+   const active=(window.DNScene?.ready || (group.dataset.for===activeLayer.name&&activeLayer.weight>.90))&&r.top<=h*.34&&r.bottom>=h*.66;
    group.classList.toggle('active',active);group.inert=!active;
    if(active)for(const point of group.querySelectorAll('.nature-point'))positionPoint(point,activeLayer,w,h);
  }
- if(openPoint){if(!openPoint.closest('.scene-hotspots').classList.contains('active')){const forest=$('#kesfet').getBoundingClientRect();if(openPoint.dataset.info!=='grass'||forest.top>h*.7||forest.bottom<h*.3)closeInfo(false);}else if(!openPoint.hidden)positionInfo();}
+ if(openPoint){if(window.DNScene?.ready&&openPoint.hidden)closeInfo(false);else if(!openPoint.closest('.scene-hotspots').classList.contains('active')){const forest=$('#kesfet').getBoundingClientRect();if(openPoint.dataset.info!=='grass'||forest.top>h*.7||forest.bottom<h*.3)closeInfo(false);}else if(!openPoint.hidden)positionInfo();}
  let activeStage=0;for(let i=1;i<a.length;i++)if(y+h*.28>=a[i])activeStage=i;
  const id=stages[activeStage].id;const navId=['suya-giris','ilk-dalis','canlilar','kesfet'].includes(id)?'kesfet':id;
  $$('.nav-link').forEach(link=>{const yes=link.hash==='#'+navId;link.classList.toggle('is-current',yes);if(yes)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
@@ -95,8 +97,17 @@ function framePosition(frames,t){
  return frames[frames.length-1];
 }
 function positionPoint(point,layer,w,h){
+ if(window.DNScene?.ready){
+   const live=window.DNScene.points?.[point.dataset.info];
+
+   point.hidden=!live;
+   if(!live)return;
+   point.style.left=`${live.x}px`;point.style.top=`${live.y}px`;
+   point.classList.toggle('flip',live.x>w*.65);return;
+ }
  const useVideo=layer.el.classList.contains('video-ready');
  const iw=useVideo?layer.video.videoWidth:layer.img.naturalWidth,ih=useVideo?layer.video.videoHeight:layer.img.naturalHeight;
+ if(point.dataset.info==='grass'){const label=point.querySelector('.point-name span');if(label&&label.childNodes[0].textContent!=='Deniz çayırı'){label.childNodes[0].textContent='Deniz çayırı';label.querySelector('small').textContent='Suyun altındaki orman';}}
  if(!iw||!ih){point.hidden=true;return;}
  const scale=Math.max(w/iw,h/ih),rw=iw*scale,rh=ih*scale;
  const fy=useVideo?.5:parseFloat(layer.el.style.getPropertyValue('--focus-y'))/100;
@@ -132,7 +143,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(openPoint)closeI
 function applyMotion(){document.documentElement.classList.toggle('paused',paused);motion.setAttribute('aria-pressed',String(paused));motion.setAttribute('aria-label',paused?'Hareketi başlat':'Hareketi durdur');motion.title=paused?'Hareketi başlat':'Hareketi durdur';motion.querySelector('use').setAttribute('href',paused?'#i-resume':'#i-pause');schedule();}
 motion.addEventListener('click',()=>{paused=!paused;applyMotion();});
 reduced.addEventListener('change',e=>{paused=e.matches;applyMotion();});
-window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});window.addEventListener('load',schedule);document.addEventListener('visibilitychange',schedule);
+window.addEventListener('dn:scene-frame',schedule);window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});window.addEventListener('load',schedule);document.addEventListener('visibilitychange',schedule);
 applyMotion();update();
 
 window.dnPreviewVideo = function(name,file){

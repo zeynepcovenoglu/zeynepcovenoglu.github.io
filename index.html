@@ -3,15 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dn-version" content="5.3">
   <meta name="theme-color" content="#3A6A6B">
   <meta name="description" content="Denizin Nefesi — deniz çayırlarının görünmeyen dünyasına bir yolculuk. Bitirme projesi prototipi.">
   <title>Denizin Nefesi — Bir dalış deneyimi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="hotspots.js" defer></script>
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=53">
+  <script type="importmap">{"imports":{
+    "three":"https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/build/three.webgpu.js",
+    "three/webgpu":"https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/build/three.webgpu.js",
+    "three/tsl":"https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/build/three.tsl.js",
+    "three/addons/":"https://cdn.jsdelivr.net/gh/mrdoob/three.js@716d5907b764e9244f07438b95fb5855673d5bbf/examples/jsm/"
+  }}</script>
+  <script src="hotspots.js?v=53" defer></script>
+  <script src="script.js?v=53" defer></script>
+  <script type="module" src="ocean-loader.js?v=53"></script>
 </head>
 <body>
   <a class="skip" href="#main">İçeriğe geç</a>
@@ -59,6 +67,7 @@
       <video muted loop playsinline preload="none" data-src="videos/deepmeadow.mp4" data-fallback="videos/seagrass.mp4" tabindex="-1" disablepictureinpicture></video>
     </div>
   </div>
+  <canvas id="live-ocean" aria-hidden="true"></canvas>
   <div class="water-grade" aria-hidden="true"></div>
   <header class="header" id="header">
     <a class="wordmark" href="#yuzey" aria-label="Denizin Nefesi, ana sayfa">DENİZİN <span>NEFESİ</span><small>Bir deniz çayırı projesi</small></a>
@@ -70,12 +79,12 @@
       <a href="#icerikler" class="nav-link">İçerikler</a>
       <a href="#proje" class="nav-link">Proje</a>
     </nav>
-    <button class="motion-toggle icon-button" type="button" aria-pressed="false" aria-label="Hareketi durdur" title="Hareketi durdur"><svg><use href="#i-pause"/></svg></button>
+    <div class="ocean-controls"><button id="sound-toggle" class="icon-button" type="button" disabled aria-label="Deniz sesini aç" aria-pressed="false" title="Deniz sesini aç"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="sound-waves" d="m16 9 5 6m0-6-5 6"/></svg></button>
+    <button class="motion-toggle icon-button" type="button" aria-pressed="false" aria-label="Hareketi durdur" title="Hareketi durdur"><svg><use href="#i-pause"/></svg></button></div>
   </header>
-  <aside class="dive-meter" aria-label="Temsili dalış derinliği">
+  <aside class="dive-meter" aria-label="Sanal dalış derinliği">
     <span class="meter-label">DERİNLİK</span><div class="meter-readout"><span id="meter-value">0.0</span><span> m</span></div>
     <div class="depth-scale" aria-hidden="true"><span class="depth-tick" style="--at:0.00000%">0 m</span><span class="depth-tick" style="--at:16.66667%">5 m</span><span class="depth-tick" style="--at:33.33333%">10 m</span><span class="depth-tick" style="--at:50.00000%">15 m</span><span class="depth-tick" style="--at:66.66667%">20 m</span><span class="depth-tick" style="--at:83.33333%">25 m</span><span class="depth-tick" style="--at:100.00000%">30 m</span><span id="meter-fill"></span><span id="meter-needle"></span></div>
-    <span class="depth-caption">TEMSİLİ DALIŞ</span>
   </aside>
   <main id="main">
     <section id="yuzey" class="section hero dive-stage" data-stage="1" data-depth="0" data-media="surface">
@@ -91,11 +100,11 @@
       <div class="shell stage-inner"><div class="stage-copy"><p class="eyebrow"><span></span> 10 M / SU ALTI YAŞAMI</p><h2>Yaşamla<br><em>karşılaş.</em></h2><p>Canlıların bulunduğu noktaya dokun.</p></div><a class="scroll-hint" href="#kesfet"><span class="scroll-ring"><svg><use href="#i-down"/></svg></span><span>ORMANA DOĞRU</span></a></div>
       <div class="scene-hotspots" data-for="fish"><button class="nature-point" type="button" data-info="fish" data-x=".64" data-y=".335" data-video-x=".65" data-video-y=".48" aria-expanded="false" aria-controls="nature-info" aria-label="Balık sürüsünü keşfet"><span class="point-dot"><svg><use href="#i-plus"/></svg></span><span class="point-name"><span>Balık sürüsü<small>Su altındaki yaşam</small></span></span></button></div>
     </section>
-    <section id="kesfet" class="section dive-stage immersion" data-stage="5" data-depth="16" data-media="seagrass">
-      <div class="shell stage-inner"><div class="stage-copy"><p class="eyebrow"><span></span> 16 M / KEŞİF</p><h2><em>Görünmeyen<br>orman.</em></h2><svg class="title-wave" viewBox="0 0 150 25" aria-hidden="true"><path d="M1 20C35-8 80 33 149 4"/></svg><p>Akdeniz’in deniz çayırları,<br>gördüğümüz yaşamı besler.</p><div class="forest-actions"><button class="button primary" type="button" id="forest-discover">Ormanı Keşfet <svg><use href="#i-arrow"/></svg></button><a class="button glass-outline" href="#arastirma">Daha Fazlasını Öğren <svg><use href="#i-arrow"/></svg></a></div></div><a class="scroll-hint" href="#arastirma"><span class="scroll-ring"><svg><use href="#i-down"/></svg></span><span>DERİNLERDEKİ HİKÂYELER</span></a></div>
+    <section id="kesfet" class="section dive-stage immersion" data-stage="5" data-depth="24" data-media="seagrass">
+      <div class="shell stage-inner"><div class="stage-copy"><p class="eyebrow"><span></span> 24 M / KEŞİF</p><h2><em>Görünmeyen<br>orman.</em></h2><svg class="title-wave" viewBox="0 0 150 25" aria-hidden="true"><path d="M1 20C35-8 80 33 149 4"/></svg><p>Akdeniz’in deniz çayırları,<br>gördüğümüz yaşamı besler.</p><div class="forest-actions"><button class="button primary" type="button" id="forest-discover">Ormanı Keşfet <svg><use href="#i-arrow"/></svg></button><a class="button glass-outline" href="#arastirma">Daha Fazlasını Öğren <svg><use href="#i-arrow"/></svg></a></div></div><a class="scroll-hint" href="#arastirma"><span class="scroll-ring"><svg><use href="#i-down"/></svg></span><span>DERİNLERDEKİ HİKÂYELER</span></a></div>
       <div class="scene-hotspots" data-for="seagrass"><button class="nature-point" type="button" data-info="grass" data-x=".81" data-y=".57" data-video-x=".76" data-video-y=".63" aria-expanded="false" aria-controls="nature-info" aria-label="Deniz çayırını keşfet"><span class="point-dot"><svg><use href="#i-plus"/></svg></span><span class="point-name"><span>Deniz çayırı<small>Suyun altındaki orman</small></span></span></button><button class="nature-point" type="button" data-info="bed" data-x=".54" data-y=".65" data-video-x=".43" data-video-y=".80" aria-expanded="false" aria-controls="nature-info" aria-label="Deniz tabanını keşfet"><span class="point-dot"><svg><use href="#i-plus"/></svg></span><span class="point-name"><span>Deniz tabanı</span></span></button></div>
     </section>
-    <section id="arastirma" class="section research" data-stage="6" data-depth="22" data-media="deepmeadow">
+    <section id="arastirma" class="section research" data-stage="6" data-depth="27" data-media="deepmeadow">
       <div class="shell"><div class="section-intro split"><div><p class="eyebrow"><span></span> 03 / BİLGİ</p><h2>Derinlerdeki<br><em>hikâyeler.</em></h2></div><p>Bilimsel araştırmalar, uzman görüşleri ve saha çalışmalarımız için ayrılmış alan. Proje geliştikçe gerçek içerikler burada yer alacak.</p></div>
         <div class="research-grid">
           <article class="research-card"><div class="card-top"><svg><use href="#i-book"/></svg><span>01</span></div><h3>Araştırmalar</h3><div class="poster-copy"><p>Bilimsel kaynaklar ve deniz çayırları üzerine araştırmalar.</p><span class="coming"><span></span> Hazırlanıyor</span></div></article>
@@ -105,7 +114,7 @@
         <p class="section-note">Bölüm başlıkları geçicidir; araştırma içerikleri henüz eklenmemiştir.</p>
       </div>
     </section>
-    <section id="icerikler" class="section media" data-stage="7" data-depth="26">
+    <section id="icerikler" class="section media" data-stage="7" data-depth="29">
       <div class="shell"><div class="section-intro split"><div><p class="eyebrow"><span></span> 04 / ANLATILAR</p><h2>Denizden<br><em>yükselen sesler.</em></h2></div><p>Denizin Nefesi'nin farklı mecralardaki üretimleri için bir buluşma noktası.</p></div>
         <div class="media-grid">
           <article class="media-card youtube"><div class="media-art"><svg><use href="#i-play"/></svg><span class="art-orbit"></span><span class="art-number">01 / VİDEO</span></div><div class="media-copy"><h3>YouTube</h3><p>Belgesel ve kısa video içerikleri.</p><span class="coming"><span></span> Yakında</span></div></article>
@@ -116,10 +125,10 @@
       </div>
     </section>
     <section id="proje" class="section closing" data-stage="8" data-depth="30">
-      <div class="shell closing-inner"><p class="eyebrow"><span></span> 05 / PROJE</p><div class="closing-icon"><svg><use href="#i-leaf"/></svg></div><h2>Denizin nefesi,<br><em>bizim hikâyemiz.</em></h2><p>Deniz çayırlarını görünür kılmak için yola çıkan bir bitirme projesi. Bu alan, projenin amacı ve ekip bilgileri hazır olduğunda güncellenecek.</p><a class="button outline" href="#yuzey">Yüzeye dön <svg><use href="#i-arrow"/></svg></a><span class="demo-tag">TASARIM PROTOTİPİ · 04.1</span></div>
+      <div class="shell closing-inner"><p class="eyebrow"><span></span> 05 / PROJE</p><div class="closing-icon"><svg><use href="#i-leaf"/></svg></div><h2>Denizin nefesi,<br><em>bizim hikâyemiz.</em></h2><p>Deniz çayırlarını görünür kılmak için yola çıkan bir bitirme projesi. Bu alan, projenin amacı ve ekip bilgileri hazır olduğunda güncellenecek.</p><a class="button outline" href="#yuzey">Yüzeye dön <svg><use href="#i-arrow"/></svg></a></div>
     </section>
   </main>
   <aside id="nature-info" class="nature-info" hidden aria-labelledby="nature-title"><button class="nature-close icon-button" type="button" aria-label="Bilgiyi kapat"><svg><use href="#i-close"/></svg></button><span class="nature-kicker">KEŞİF / İÇERİK TASLAĞI</span><h3 id="nature-title"></h3><p id="nature-body"></p></aside>
-  <footer class="footer"><div class="shell footer-inner"><a class="wordmark" href="#yuzey">DENİZİN <span>NEFESİ</span></a><p>Bitirme projesi · Geliştirme aşamasında</p><a class="quiet-link" href="#yuzey">Yukarı dön <svg><use href="#i-arrow"/></svg></a></div></footer>
+  <footer class="footer"><div class="shell footer-inner"><a class="wordmark" href="#yuzey">DENİZİN <span>NEFESİ</span></a><p>Bitirme projesi · Derinlik sanal rotaya aittir. · <a href="https://github.com/mrdoob/codevember-2026/tree/main/17" target="_blank" rel="noopener">Su altı motoru: mrdoob / Kelp</a> · <a href="ocean-engine/LICENSE.txt">MIT lisansı</a></p><a class="quiet-link" href="#yuzey">Yukarı dön <svg><use href="#i-arrow"/></svg></a></div></footer>
 </body>
 </html>

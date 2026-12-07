@@ -1,12 +1,9 @@
-DENİZİN NEFESİ V4.1 — Gerçek çekim tabanlı dalış altyapısı
+DENİZİN NEFESİ — V5.3 / TEK DENİZ ÇAYIRI SAHNESİ
 
-1. ZIP içindeki dosya ve klasörleri mevcut GitHub Pages deponuzun köküne yükleyin.
-2. İzinli H.264 MP4 videoları videos/ klasörüne ekleyin: surface.mp4, entry.mp4, midwater.mp4, fish.mp4, seagrass.mp4, deepmeadow.mp4.
-3. entry ve deepmeadow isteğe bağlıdır: yoksa midwater ve seagrass videosunu tekrar kullanır.
-4. Ana videolar yoksa referans fotoğraflar gösterilir. Bunlar yalnızca özel önizleme için: lisansları doğrulanmadan herkese açık depoya yüklemeyin; izinli fotoğraf ya da videodan çıkarılmış karelerle değiştirin.
-5. 0–30 m ölçeği temsilidir; ölçülmüş dalış verisi değildir. Ayrı çekimler arasında geçiş yapılır, tek bir kesintisiz kamera çekimi değildir.
-6. Video üstündeki bilgi noktaları geçici koordinatlara sahiptir. Gerçek videolar izlenip hotspots.js dosyasına zaman kodlu koordinatlar eklenirse noktalar bu hareketi takip edebilir. Otomatik nesne takibi henüz yoktur.
-7. Araştırma, sosyal medya ve proje bölümleri korunmuştur.
+Kurulum: ZIP'i açın. İçindeki deniz-cayiri klasörünü GitHub deponuzun ANA dizinindeki Code > Add file > Upload files ekranına bütün olarak sürükleyin. deniz-cayiri/index.html yolu görünmelidir. Commit changes sonrası https://zeynepcovenoglu.github.io/deniz-cayiri/ adresini Chrome ile açın. Eski v5-deneme ve ana sayfa dosyaları değişmeyecektir.
 
-8. V4.1 yalnızca görsel kimlik güncellemesi: renk paleti, fontlar, CTA, bilgi penceresi, araştırma ve medya kartları. Video ve hotspot motoru, dalış bölümleri ve derinlik değerleri değişmedi. Posterlerde geçici arka plan fotoğrafları tekrar kullanılır; yayın izni kontrolü gereklidir.
-9. Google Fonts çevrimiçi yüklenir, erişilemezse yerel yedek fontlar gösterilir.
+Tek canlı sahne, şerit yapraklı çayır modelidir. Kelp seçimi, deneme düğmesi, teknik durum etiketi ve bunların değiştirme mantığı kaldırılmıştır. Görünmeyen Orman 3 ekran yüksekliğinde kalır. Ses/hareket kontrolü, uzun derinlik ölçeği, mevcut içerikler korunur. Motorun iç fizik/ışık hesaplamaları korunmuştur; orijinal kelp modeli görünmez.
+
+Canlı sahne: Codevember 2026 / 17 / Kelp, mrdoob, MIT. Lisans ocean-engine/LICENSE.txt. Three.js modülleri sabit CDN revizyonundan yüklenir. WebGPU destekli tarayıcı, internet ve uygun donanım gerekir. Desteklenmeyen cihazlarda fotoğraflı yedek görünüm kullanılır. Yerel kullanım HTTP sunucusu gerektirir.
+
+Bu sahne gerçek çekim değildir; botanik doğrulaması henüz yapılmamış bir deniz çayırı modelidir. Kamera su yüzeyinin hemen altından başlar. Derinlik sanal anlatı rotasına aittir. Fotoğraf kaynaklarının yayın izinlerini doğrulayın veya izinli alternatiflerle değiştirin.

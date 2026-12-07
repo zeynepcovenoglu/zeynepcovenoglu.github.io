@@ -1,0 +1,24 @@
+DENİZİN NEFESİ V2.1 — MEDYA ADAYLARI
+
+Bu dosyalar pakette yoktur. Kaynak sayfalarından indirip videos/ klasörüne doğru adla koyun. Önce yayın ve depoda saklama iznini doğrulayın. Fotoğraflar kullanıcı referanslarıdır, lisansları doğrulanmadı; yalnızca özel prototipte kullanın.
+
+surface.mp4 | 0 m · Yüzey
+Frank Litschel — 20 sn · 4K · su üstü ve altı
+https://www.pexels.com/video/dynamic-ocean-waves-and-underwater-motion-40565060/
+
+midwater.mp4 | 5 m · İlk dalış
+Kindel Media — 10 sn · 4K · yükselen kabarcıklar
+https://www.pexels.com/video/air-bubbles-in-the-ocean-8823144/
+
+fish.mp4 | 10 m · Balık sürüsü
+Pavel Danilyuk — 15 sn · Full HD · sürü
+https://www.pexels.com/video/school-of-fish-in-open-water-7318080/
+
+seagrass.mp4 | 16 m · Su altı ormanı
+Helge Juul Falberg — 11 sn · 4K · türü doğrulanmadı
+https://www.pexels.com/video/vegetation-under-water-on-bottom-10477976/
+
+Pexels lisansı: https://www.pexels.com/license/
+Posidonia oceanica için türü açıkça belirtilmiş ücretli alternatif: https://www.pond5.com/stock-footage/item/113680113-moving-above-posidonia-oceanica-seagrass-underwater (satın almadan önce web/GitHub kullanım hakkını kontrol edin).
+Ücretsiz CC BY 4.0 alternatif: https://commons.wikimedia.org/wiki/File:Seagrass_Meadow_-_Porthdinllaen.webm — Natural Resources Wales, Galler; Akdeniz Posidonia çekimi değildir, 640×360.
+Derinlikler temsili. Videolar ayrı çekimlerdir; geçiş yumuşatılır ancak kesintisiz tek kamera çekimi değildir. Hotspotlar sabit sahne noktalarıdır; video kareleri izlenmeden nesne takibi doğrulanamaz.
